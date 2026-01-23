@@ -1,10 +1,6 @@
-import BlogCard from "@/components/modules/authentication/homepage/BlogCard";
-import { authClient } from "@/lib/auth-client";
+import BlogCard from "@/components/modules/homepage/BlogCard";
 import { blogService } from "@/services/blog.service";
-import { userService } from "@/services/user.service";
 import { BlogPost } from "@/types";
-import { cookies } from "next/headers";
-import Image from "next/image";
 
 export default async function Home() {
 

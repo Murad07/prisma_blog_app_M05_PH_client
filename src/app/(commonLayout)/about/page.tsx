@@ -1,12 +1,32 @@
-export default async function AboutPage() {
+"use client";
 
-    await new Promise((resolve) => setTimeout(resolve, 4000));
+import { getBlogs } from "@/actions/blog.action";
+import { useEffect, useState } from "react";
 
-    throw new Error("Simulated error for testing the About page error boundary.");
+export default function AboutPage() {
+    const [data, setData] = useState();
+    const [error, setError] = useState<{ message: string } | null>(null);
+
+    console.log(data);
+    console.log(error);
+    useEffect(() => {
+        (async () => {
+            const { data, error } = await getBlogs();
+
+            setData(data);
+            setError(error);
+        })();
+    }, []);
+
     return (
         <div>
-            <h1>About Us</h1>
-            <p>This is the about page of our application.</p>
+            <h1> This is about page component </h1>
         </div>
     );
 }
+
+//* For simulating load time
+// await new Promise((resolve) => setTimeout(resolve, 4000));
+
+//* For simulating error
+// throw new Error("Something went wrong");
